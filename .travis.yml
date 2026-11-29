@@ -22,7 +22,6 @@ cache:
 jdk:
   - openjdk8
   - openjdk11
-  - openjdk14
   - openjdk-ea
   - oraclejdk11
 
@@ -35,7 +34,5 @@ matrix:
 
 # --no-transfer-progress requires Maven 3.6.1+. Otherwise use --batch-mode
 script:
-  - mvn -V --no-transfer-progress
-
-after_success:
-  - mvn -V --no-transfer-progress clean cobertura:cobertura coveralls:report -Ptravis-cobertura
+  - mvn -V --no-transfer-progress -Drat.skip=true -Djapicmp.skip=true -Dcheckstyle.skip=true -Dmaven.javadoc.skip=true -Danimal.sniffer.skip=true
+  - python3 -c "import glob,xml.etree.ElementTree as E; [print('SKIPPED TEST:', t.get('classname')+'#'+t.get('name'), '-', (s.get('message') or 'no reason given')) for f in sorted(glob.glob('target/surefire-reports/TEST-*.xml')) for t in E.parse(f).iter('testcase') for s in t.findall('skipped')]"

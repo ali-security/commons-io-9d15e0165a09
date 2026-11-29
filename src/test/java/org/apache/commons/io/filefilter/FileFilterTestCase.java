@@ -934,7 +934,7 @@ public class FileFilterTestCase {
 
     @Test
     public void testCanExecute() throws Exception {
-        assumeTrue(SystemUtils.IS_OS_WINDOWS);
+        assumeTrue(SystemUtils.IS_OS_WINDOWS, "Windows-only test: upstream restricts testCanExecute to SystemUtils.IS_OS_WINDOWS");
         final File executableFile = File.createTempFile(getClass().getSimpleName(), ".temp");
         try {
             try (final BufferedOutputStream output = new BufferedOutputStream(new FileOutputStream(executableFile))) {
